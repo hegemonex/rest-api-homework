@@ -8,14 +8,15 @@ import com.zebrunner.carina.api.annotation.SuccessfulHttpStatus;
 import com.zebrunner.carina.api.http.HttpMethodType;
 import com.zebrunner.carina.api.http.HttpResponseStatusType;
 
-@Endpoint(url = "${api.github_api_url}/gists/public",
-        methodType = HttpMethodType.GET)
+@Endpoint(
+        url = "${config.github_api_url}/gists/public",
+        methodType = HttpMethodType.GET
+)
 @ResponseTemplatePath(path = "api/github/gists/rs_public_gists.json")
 @SuccessfulHttpStatus(status = HttpResponseStatusType.OK_200)
 public class GetPublicGistsMethod extends AbstractApiMethodV2 {
 
     public GetPublicGistsMethod() {
-        replaceUrlPlaceholder("api.github_api_url", "https://api.github.com");
         setHeader("User-Agent", "Carina-GitHub-Tests");
 
         String token = System.getProperty("github_token", "");
