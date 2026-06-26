@@ -1,0 +1,28 @@
+{
+  "resources": {
+    "core": {
+      "limit": "regex:[0-9]+",
+      "used": "regex:[0-9]+",
+      "remaining": "regex:[0-9]+",
+      "reset": "regex:[0-9]+",
+      "resource": "skip"
+    },
+    "search": {
+      "limit": "regex:[0-9]+",
+      "used": "regex:[0-9]+",
+      "remaining": "regex:[0-9]+",
+      "reset": "regex:[0-9]+",
+      "resource": "skip"
+    },
+    "graphql": "skip",
+    "integration_manifest": "skip",
+    "code_search": "skip"
+  },
+  "rate": {
+    "limit": "regex:[0-9]+",
+    "used": "regex:[0-9]+",
+    "remaining": "regex:[0-9]+",
+    "reset": "regex:[0-9]+",
+    "resource": "skip"
+  }
+}

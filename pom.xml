@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.zebrunner</groupId>
+    <artifactId>carina-demo</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <name>Carina Demo</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Carina ecosystem -->
+        <carina-core_version>1.3.0</carina-core_version>
+        <carina-dataprovider.version>1.2.4</carina-dataprovider.version>
+        <carina-api.version>1.2.4</carina-api.version>
+        <carina-aws-s3.version>1.2.5</carina-aws-s3.version>
+        <carina-azure.version>1.2.5</carina-azure.version>
+        <carina-appcenter.version>1.2.7</carina-appcenter.version>
+
+        <!-- Added from simple project -->
+        <testng.version>7.8.0</testng.version>
+
+        <java.version>11</java.version>
+        <zebrunner-agent.version>1.9.8</zebrunner-agent.version>
+
+        <suite>testng</suite>
+    </properties>
+
+    <dependencies>
+
+        <!-- ===== Carina FULL STACK ===== -->
+        <dependency>
+            <groupId>com.zebrunner</groupId>
+            <artifactId>carina-core</artifactId>
+            <version>${carina-core_version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zebrunner</groupId>
+            <artifactId>carina-dataprovider</artifactId>
+            <version>${carina-dataprovider.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.testng</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zebrunner</groupId>
+            <artifactId>carina-api</artifactId>
+            <version>${carina-api.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zebrunner</groupId>
+            <artifactId>carina-aws-s3</artifactId>
+            <version>${carina-aws-s3.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zebrunner</groupId>
+            <artifactId>carina-azure</artifactId>
+            <version>${carina-azure.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zebrunner</groupId>
+            <artifactId>carina-appcenter</artifactId>
+            <version>${carina-appcenter.version}</version>
+        </dependency>
+
+        <!-- ===== ADDED FROM SIMPLE POM ===== -->
+
+        <!-- Explicit TestNG -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Simple logging option (kept alongside log4j) -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.9</version>
+        </dependency>
+
+        <!-- ===== Existing enterprise logging ===== -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.30</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.17.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.17.1</version>
+        </dependency>
+
+        <!-- Other enterprise tools -->
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>1.14.5</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <version>3.5.6</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.5.5</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+            </testResource>
+        </testResources>
+        <plugins>
+
+            <!-- Compiler -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>${java.version}</release>
+                </configuration>
+            </plugin>
+
+            <!-- Zebrunner agent system -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>copy</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                    </execution>
+                </executions>
+
+                <configuration>
+                    <artifactItems>
+                        <artifactItem>
+                            <groupId>com.zebrunner</groupId>
+                            <artifactId>agent-core</artifactId>
+                            <version>${zebrunner-agent.version}</version>
+                            <outputDirectory>${project.build.directory}/agent</outputDirectory>
+                            <destFileName>zebrunner-agent.jar</destFileName>
+                        </artifactItem>
+                    </artifactItems>
+                </configuration>
+            </plugin>
+
+            <!-- Surefire (kept enterprise + improved flexibility) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.0</version>
+
+                <configuration>
+                    <argLine>
+                        -javaagent:${project.build.directory}/agent/zebrunner-agent.jar
+                    </argLine>
+
+                    <useSystemClassLoader>false</useSystemClassLoader>
+
+                    <!-- more robust suite path (from simple project idea) -->
+                    <suiteXmlFiles>
+                        <suiteXmlFile>
+                            src/test/resources/${suite}.xml
+                        </suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

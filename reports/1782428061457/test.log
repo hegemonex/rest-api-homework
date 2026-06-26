@@ -1,0 +1,168 @@
+[2026-06-25 10:54:21] [3] [INFO] [TestNG] Running:
+  C:\Users\User\AppData\Local\JetBrains\IntelliJIdea2025.3\temp-testng-customsuite.xml
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/users/octocat
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Authorization=Bearer https://api.github.com
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/users/this-user-does-not-exist-999999
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Authorization=Bearer https://api.github.com
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/gists/public?per_page=5
+Request params:	per_page=5
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/rate_limit
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/users/no-such-user-999999/repos
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/users/octocat/repos?per_page=5&sort=INVALID_SORT
+Request params:	per_page=5
+				sort=INVALID_SORT
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/users/octocat/repos?per_page=10&sort=updated
+Request params:	per_page=10
+				sort=updated
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/gists/public?per_page=3
+Request params:	per_page=3
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/rate_limit
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/search/repositories?q=
+Request params:	q=
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:24] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/search/repositories?q=java&sort=BADVALUE&order=desc
+Request params:	q=java
+				sort=BADVALUE
+				order=desc
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+
+[2026-06-25 10:54:25] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/search/repositories?q=tetris%2520language%3Aassembly&sort=stars&order=desc&per_page=5
+Request params:	q=tetris%20language:assembly
+				sort=stars
+				order=desc
+				per_page=5
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+

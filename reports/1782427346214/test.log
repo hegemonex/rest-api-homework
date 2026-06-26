@@ -1,0 +1,16 @@
+[2026-06-25 10:42:26] [3] [INFO] [TestNG] Running:
+  C:\Users\User\AppData\Local\JetBrains\IntelliJIdea2025.3\temp-testng-customsuite.xml
+
+[2026-06-25 10:42:28] [3] [INFO] Request method:	GET
+Request URI:	http://localhost:8080/%24%7Bapi.github_api_url%7D/users/octocat
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Multiparts:		<none>
+Cookies:		<none>
+Headers:		Accept=*/*
+				User-Agent=Carina-GitHub-Tests
+				Content-Type=application/json; charset=UTF-8
+Body:			<none>
+

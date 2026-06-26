@@ -1,0 +1,23 @@
+[
+  {
+    "url": "regex:https://api\\.github\\.com/gists/[A-Za-z0-9]+",
+    "forks_url": "skip",
+    "commits_url": "skip",
+    "id": "regex:[A-Za-z0-9]+",
+    "node_id": "skip",
+    "git_pull_url": "skip",
+    "git_push_url": "skip",
+    "html_url": "skip",
+    "files": "skip",
+    "public": true,
+    "created_at": "regex:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z",
+    "updated_at": "skip",
+    "description": "skip",
+    "comments": "skip",
+    "user": "skip",
+    "comments_url": "skip",
+    "comments_enabled": "skip",
+    "owner": "skip",
+    "truncated": "skip"
+  }
+]
